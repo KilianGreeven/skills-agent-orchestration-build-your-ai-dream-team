@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <h1>Project Pulse</h1>
+      <p>A quick look at which projects are active, who owns them, and where attention is needed.</p>
+    </header>
+    <section class="project-grid" id="project-grid" aria-label="Projects" aria-live="polite">
+      <p class="dashboard-message" role="status">Loading projects…</p>
+    </section>
+  </main>
+
+  <script>
+    const grid = document.getElementById("project-grid");
+
+    function toModifier(value) {
+      return String(value || "").trim().toLowerCase().replace(/\s+/g, "-");
+    }
+
+    function showMessage(text, kind, role) {
+      const message = document.createElement("p");
+      message.className = "dashboard-message dashboard-message--" + kind;
+      message.setAttribute("role", role);
+      message.textContent = text;
+      grid.replaceChildren(message);
+    }
+
+    function addText(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      element.className = className;
+      element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function createCard(project) {
+      const status = project.status || "Not set";
+      const priority = project.priority || "Not set";
+      const statusKey = project.status ? toModifier(project.status) : "unknown";
+      const priorityKey = project.priority ? toModifier(project.priority) : "unknown";
+
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const top = document.createElement("div");
+      top.className = "project-card__top";
+      addText(top, "h2", "project-card__name", project.name || "Untitled project");
+      addText(top, "span", "status-badge status-badge--" + statusKey, status);
+      card.appendChild(top);
+
+      addText(card, "p", "project-card__owner", "Owner: " + (project.owner || "Not set"));
+      if (project.summary) {
+        addText(card, "p", "project-card__summary", project.summary);
+      }
+
+      const activity = document.createElement("div");
+      activity.className = "project-card__activity";
+      addText(activity, "span", "project-card__label", "Recent activity");
+      addText(activity, "p", "project-card__activity-text", project.recentActivity || "Not set");
+      card.appendChild(activity);
+
+      addText(card, "p", "priority priority--" + priorityKey, "Priority: " + priority);
+      return card;
+    }
+
+    async function loadProjects() {
+      try {
+        const response = await fetch("project-data.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Request failed with status " + response.status);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data.projects)) {
+          throw new Error('Expected a top-level "projects" array.');
+        }
+        if (data.projects.length === 0) {
+          showMessage("No projects to show yet.", "empty", "status");
+          return;
+        }
+        grid.replaceChildren(...data.projects.map(createCard));
+      } catch (error) {
+        showMessage("Could not load project data. Run the dashboard with the \"Run Project Pulse Dashboard\" launch configuration. (" + error.message + ")", "error", "alert");
+      }
+    }
+
+    loadProjects();
+  </script>
+</body>
+</html>

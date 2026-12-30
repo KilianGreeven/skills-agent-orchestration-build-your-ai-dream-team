@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "name": "Octo Docs Revamp",
+      "owner": "Mona Lisa",
+      "status": "On Track",
+      "recentActivity": "Published the new getting-started guide on Dec 28.",
+      "priority": "Medium",
+      "summary": "Refreshing contributor documentation so new teammates can ship in their first week."
+    },
+    {
+      "name": "Release Automation",
+      "owner": "Hubot",
+      "status": "At Risk",
+      "recentActivity": "Nightly pipeline failed twice this week; investigating flaky tests.",
+      "priority": "High",
+      "summary": "Automates versioning, changelogs, and publishing for every repository."
+    },
+    {
+      "name": "Community Onboarding",
+      "owner": "Pat Octocat",
+      "status": "On Track",
+      "recentActivity": "Welcome issue template merged on Dec 27.",
+      "priority": "Low",
+      "summary": "Makes the first contribution friendly with templates, labels, and mentor matching."
+    },
+    {
+      "name": "Accessibility Audit",
+      "owner": "Ada Lovelace",
+      "status": "Blocked",
+      "recentActivity": "Waiting on design tokens before contrast fixes can land.",
+      "priority": "High",
+      "summary": "Brings every public page up to WCAG AA so everyone can use our tools."
+    },
+    {
+      "name": "Legacy Cleanup",
+      "owner": "Grace Hopper",
+      "status": "Completed",
+      "recentActivity": "Removed the last deprecated endpoint on Dec 22.",
+      "priority": "Low",
+      "summary": "Retires unused services to reduce maintenance load and cost."
+    }
+  ]
+}
